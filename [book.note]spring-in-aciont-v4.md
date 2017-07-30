@@ -23,8 +23,11 @@ Spring通过应用上下文（Application Context）装载bean的定义并把它
 #### _page.0061_
 Spring提供了三种主要的装配机制
 1. 在XML中进行显式配置。
-1. 在Java中进行显式配置。
-1. 隐式的bean发现机制和自动装配。
+2. 在Java中进行显式配置。
+3. 隐式的bean发现机制和自动装配。
+
+#### _page.0062_
+有些源码不是由你来维护的，而当你需要为这些代码配置bean的时候，推荐使用类型安全并且比XML更加强大的JavaConfig。
 
 #### _page.0093_
 在JavaConfig中引用XML配置。创建一个更高级别的@Configuration类，在这个类中使用@Import或者@ImportResource将多个配置组合在一起
