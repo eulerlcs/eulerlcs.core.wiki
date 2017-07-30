@@ -19,3 +19,7 @@ DI所带来的最大收益——松耦合。如果一个对象只通过接口（
 
 #### _page.0034_
 Spring通过应用上下文（Application Context）装载bean的定义并把它们组装起来。Spring应用上下文全权负责对象的创建和组装。Spring自带了多种应用上下文的实现，它们之间主要的区别仅仅在于如何加载配置。
+
+
+#### _page.0093_
+在JavaConfig中引用XML配置。创建一个更高级别的@Configuration类，在这个类中使用@Import或者@ImportResource将多个配置组合在一起
