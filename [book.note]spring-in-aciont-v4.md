@@ -29,5 +29,23 @@ Spring提供了三种主要的装配机制
 #### _page.0062_
 有些源码不是由你来维护的，而当你需要为这些代码配置bean的时候，推荐使用类型安全并且比XML更加强大的JavaConfig。
 
+#### _page.0066_
+如果没有其他配置的话，@ComponentScan默认会扫描与配置类相同的包以及这个包下的所有子包，查找带有@Component注解的类。
+使用XML来启用组件扫描，用Spring context命名空间的<context:component-scan>元素。
+
+#### _page.0067_
+Spring应用上下文中所有的bean都会给定一个ID。默认ID将类名的第一个字母变为小写。
+@ComponentScan按照默认规则，它会以配置类所在的包作为基础包（basePackageClasses）来扫描组件。
+有一个原因会促使我们明确地设置基础包，那就是我们想要将配置类放在单独的包中，使其与其他的应用代码区分开来。
+
+#### _page.0068_
+在包中创建一个用来进行扫描的空标记接口（marker interface）。通过标记接口可以避免引用任何实际的应用程序代码。为@ComponentScan的basePackageClasses设置的是空标记接口。
+
+#### _page.0072_
+JavaConfig是配置代码。这意味着它不应该包含任何业务逻辑，JavaConfig也不应该侵入到业务逻辑代码之中。尽管不是必须的，但通常会将JavaConfig放到单独的包中，使它与其他的应用程序逻辑分离开来，这样对于它的意图就不会产生困惑了。可以同时使用组件扫描和显式配置。
+
+#### _page.0077_
+创建XML配置文件创建和管理Spring XML配置文件的一种简便方式是使用Spring Tool Suite（https://spring.io/tools/sts）。
+
 #### _page.0093_
 在JavaConfig中引用XML配置。创建一个更高级别的@Configuration类，在这个类中使用@Import或者@ImportResource将多个配置组合在一起
